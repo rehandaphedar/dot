@@ -1031,234 +1031,356 @@ BindsTo=graphical-session.target
 * Hypr
 ** Hyprland
 *** Theme
-#+begin_src conf :tangle ~/.config/hypr/macchiato.conf
-$rosewater = rgb(f4dbd6)
-$rosewaterAlpha = f4dbd6
+#+begin_src lua :tangle ~/.config/hypr/macchiato.lua
+local macchiato = {
+    rosewater = "rgb(f4dbd6)",
+    rosewaterAlpha = "f4dbd6",
 
-$flamingo = rgb(f0c6c6)
-$flamingoAlpha = f0c6c6
+    flamingo = "rgb(f0c6c6)",
+    flamingoAlpha = "f0c6c6",
 
-$pink = rgb(f5bde6)
-$pinkAlpha = f5bde6
+    pink = "rgb(f5bde6)",
+    pinkAlpha = "f5bde6",
 
-$mauve = rgb(c6a0f6)
-$mauveAlpha = c6a0f6
+    mauve = "rgb(c6a0f6)",
+    mauveAlpha = "c6a0f6",
 
-$red = rgb(ed8796)
-$redAlpha = ed8796
+    red = "rgb(ed8796)",
+    redAlpha = "ed8796",
 
-$maroon = rgb(ee99a0)
-$maroonAlpha = ee99a0
+    maroon = "rgb(ee99a0)",
+    maroonAlpha = "ee99a0",
 
-$peach = rgb(f5a97f)
-$peachAlpha = f5a97f
+    peach = "rgb(f5a97f)",
+    peachAlpha = "f5a97f",
 
-$yellow = rgb(eed49f)
-$yellowAlpha = eed49f
+    yellow = "rgb(eed49f)",
+    yellowAlpha = "eed49f",
 
-$green = rgb(a6da95)
-$greenAlpha = a6da95
+    green = "rgb(a6da95)",
+    greenAlpha = "a6da95",
 
-$teal = rgb(8bd5ca)
-$tealAlpha = 8bd5ca
+    teal = "rgb(8bd5ca)",
+    tealAlpha = "8bd5ca",
 
-$sky = rgb(91d7e3)
-$skyAlpha = 91d7e3
+    sky = "rgb(91d7e3)",
+    skyAlpha = "91d7e3",
 
-$sapphire = rgb(7dc4e4)
-$sapphireAlpha = 7dc4e4
+    sapphire = "rgb(7dc4e4)",
+    sapphireAlpha = "7dc4e4",
 
-$blue = rgb(8aadf4)
-$blueAlpha = 8aadf4
+    blue = "rgb(8aadf4)",
+    blueAlpha = "8aadf4",
 
-$lavender = rgb(b7bdf8)
-$lavenderAlpha = b7bdf8
+    lavender = "rgb(b7bdf8)",
+    lavenderAlpha = "b7bdf8",
 
-$text = rgb(cad3f5)
-$textAlpha = cad3f5
+    text = "rgb(cad3f5)",
+    textAlpha = "cad3f5",
 
-$subtext1 = rgb(b8c0e0)
-$subtext1Alpha = b8c0e0
+    subtext1 = "rgb(b8c0e0)",
+    subtext1Alpha = "b8c0e0",
 
-$subtext0 = rgb(a5adcb)
-$subtext0Alpha = a5adcb
+    subtext0 = "rgb(a5adcb)",
+    subtext0Alpha = "a5adcb",
 
-$overlay2 = rgb(939ab7)
-$overlay2Alpha = 939ab7
+    overlay2 = "rgb(939ab7)",
+    overlay2Alpha = "939ab7",
 
-$overlay1 = rgb(8087a2)
-$overlay1Alpha = 8087a2
+    overlay1 = "rgb(8087a2)",
+    overlay1Alpha = "8087a2",
 
-$overlay0 = rgb(6e738d)
-$overlay0Alpha = 6e738d
+    overlay0 = "rgb(6e738d)",
+    overlay0Alpha = "6e738d",
 
-$surface2 = rgb(5b6078)
-$surface2Alpha = 5b6078
+    surface2 = "rgb(5b6078)",
+    surface2Alpha = "5b6078",
 
-$surface1 = rgb(494d64)
-$surface1Alpha = 494d64
+    surface1 = "rgb(494d64)",
+    surface1Alpha = "494d64",
 
-$surface0 = rgb(363a4f)
-$surface0Alpha = 363a4f
+    surface0 = "rgb(363a4f)",
+    surface0Alpha = "363a4f",
 
-$base = rgb(24273a)
-$baseAlpha = 24273a
+    base = "rgb(24273a)",
+    baseAlpha = "24273a",
 
-$mantle = rgb(1e2030)
-$mantleAlpha = 1e2030
+    mantle = "rgb(1e2030)",
+    mantleAlpha = "1e2030",
 
-$crust = rgb(181926)
-$crustAlpha = 181926
+    crust = "rgb(181926)",
+    crustAlpha = "181926",
+}
+
+return macchiato
 #+end_src
 
-#+begin_src conf :tangle ~/.config/hypr/hyprland.conf
-source = ~/.config/hypr/macchiato.conf
+#+begin_src lua :tangle ~/.config/hypr/hyprland.lua
+local macchiato = require("macchiato")
 #+end_src
 
 *** Environment
-#+begin_src conf :tangle ~/.config/hypr/hyprland.conf
-monitor=Unknown-1,disabled
+#+begin_src lua :tangle ~/.config/hypr/hyprland.lua
+-- hl.monitor({
+--     output   = "Unknown-1",
+--     mode     = "disabled",
+--     position = "auto",
+--     scale    = 1,
+-- })
 
-exec-once = startup
 
-env = HYPRCURSOR_SIZE,24
-env = HYPRCURSOR_THEME,catppuccin-macchiato-yellow-cursors
-env = XCURSOR_SIZE,24
-env = XCURSOR_THEME,catppuccin-macchiato-yellow-cursors
+hl.env("HYPRCURSOR_SIZE", 24)
 
-env = GDK_BACKEND,wayland,x11,*
-env = QT_QPA_PLATFORM,wayland;xcb
-env = QT_QPA_PLATFORMTHEME,qt6ct
-env = SDL_BACKEND,wayland
-env = CLUTTER_BACKEND,wayland
-env = XDG_SESSION_TYPE,wayland
-env = NVD_BACKEND,direct
-env = XDG_CURRENT_DESKTOP,Hyprland
-env = XDG_SESSION_TYPE,wayland
-env = XDG_SESSION_DESKTOP,Hyprland
-env = ELECTRON_OZONE_PLATFORM_HINT,auto
+hl.env("HYPRCURSOR_THEME", "catppuccin-macchiato-yellow-cursors")
 
-xwayland {
-  force_zero_scaling = true
-}
+hl.env("XCURSOR_SIZE", 24)
+
+hl.env("XCURSOR_THEME", "catppuccin-macchiato-yellow-cursors")
+
+hl.env("GDK_BACKEND", "wayland,x11,*")
+
+hl.env("QT_QPA_PLATFORM", "wayland;xcb")
+
+hl.env("QT_QPA_PLATFORMTHEME", "qt6ct")
+
+hl.env("SDL_BACKEND", "wayland")
+
+hl.env("CLUTTER_BACKEND", "wayland")
+
+hl.env("XDG_SESSION_TYPE", "wayland")
+
+hl.env("NVD_BACKEND", "direct")
+
+hl.env("XDG_CURRENT_DESKTOP", "Hyprland")
+
+hl.env("XDG_SESSION_TYPE", "wayland")
+
+hl.env("XDG_SESSION_DESKTOP", "Hyprland")
+
+hl.env("ELECTRON_OZONE_PLATFORM_HINT", "auto")
+
+hl.config({
+    xwayland = {
+        force_zero_scaling = true,
+    },
+})
 #+end_src
 
 *** General
-#+begin_src conf :tangle ~/.config/hypr/hyprland.conf
-general { 
-    gaps_in = 2
-    gaps_out = 4
-    border_size = 2
+#+begin_src lua :tangle ~/.config/hypr/hyprland.lua
+hl.config({
+    general = {
+        gaps_in = 2,
+        gaps_out = 4,
+        border_size = 2,
+        resize_on_border = true,
+        layout = "master",
+        col = {
+            active_border = "rgba(" .. macchiato.lavenderAlpha .. "ee)",
+            inactive_border = "rgba(" .. macchiato.overlay0Alpha .. "aa)",
+        },
+    },
+})
 
-    col.active_border = rgba($lavenderAlphaee)
-    col.inactive_border = rgba($overlay0Alphaaa)
-	
-    resize_on_border = true
-    layout = master
-}
+hl.config({
+    decoration = {
+        inactive_opacity = 0.65,
+        active_opacity = 0.95,
+        fullscreen_opacity = 1.0,
+        dim_inactive = true,
+        dim_strength = 0.35,
+        rounding = 0,
+        shadow = {
+            enabled = false,
+        },
+        blur = {
+            enabled = true,
+            size = 4,
+            passes = 2,
+            ignore_opacity = true,
+            xray = true,
+            vibrancy = 0.35,
+        },
+    },
+})
 
-decoration {
-    inactive_opacity = 0.65
-    active_opacity = 0.95
-    fullscreen_opacity = 1.0
+hl.config({
+    animations = {
+        enabled = true,
+    },
+})
+hl.curve("easeOut", {
+    type = "bezier",
+    points = { { 0.25, 1 }, { 0.5, 1 } },
+})
+hl.animation({ leaf = "windows", enabled = true, speed = 4, bezier = "easeOut", style = "slide" })
+hl.animation({ leaf = "border", enabled = true, speed = 10, bezier = "easeOut" })
+hl.animation({ leaf = "borderangle", enabled = true, speed = 8, bezier = "easeOut" })
+hl.animation({ leaf = "fade", enabled = true, speed = 4, bezier = "default" })
+hl.animation({ leaf = "workspaces", enabled = true, speed = 4, bezier = "easeOut", style = "slide" })
 
-    dim_inactive = true
-    dim_strength = 0.35
+hl.config({
+    master = {
+        mfact = 0.6,
+    },
+})
 
-    rounding = 0
+hl.workspace_rule({
+    workspace = "w[tv1]",
+    gaps_out = 0,
+    gaps_in = 0,
+})
 
-    shadow {
-        enabled = false
-    }
+hl.workspace_rule({
+    workspace = "f[1]",
+    gaps_out = 0,
+    gaps_in = 0,
+})
 
-    blur {
-    enabled = true
+hl.window_rule({
+    name  = "border_size_0_85",
+    match = {
+        float = 0,
+        workspace = "w[tv1]",
+    },
+    border_size = 0,
+})
 
-    size = 4
-    passes = 2
+hl.window_rule({
+    name  = "rounding_0_86",
+    match = {
+        float = 0,
+        workspace = "w[tv1]",
+    },
+    rounding = 0,
+})
 
-    ignore_opacity = true
-    xray = true
+hl.window_rule({
+    name  = "border_size_0_87",
+    match = {
+        float = 0,
+        workspace = "f[1]",
+    },
+    border_size = 0,
+})
 
-    vibrancy = 0.35
-    }
-}
+hl.window_rule({
+    name  = "rounding_0_88",
+    match = {
+        float = 0,
+        workspace = "f[1]",
+    },
+    rounding = 0,
+})
 
-animations {
-    enabled = true
-
-    bezier = easeOut,0.25, 1, 0.5, 1
-
-    animation = windows, 1, 4, easeOut, slide
-    animation = border, 1, 10, easeOut
-    animation = borderangle, 1, 8, easeOut
-    animation = fade, 1, 4, default
-    animation = workspaces, 1, 4, easeOut, slide
-}
-
-master {
-    mfact = 0.6
-}
-
-workspace = w[tv1], gapsout:0, gapsin:0
-workspace = f[1], gapsout:0, gapsin:0
-windowrule = border_size 0, match:float 0, match:workspace w[tv1]
-windowrule = rounding 0, match:float 0, match:workspace w[tv1]
-windowrule = border_size 0, match:float 0, match:workspace f[1]
-windowrule = rounding 0, match:float 0, match:workspace f[1]
-
-misc { 
-    force_default_wallpaper = 0
-    disable_hyprland_logo = true
-    enable_swallow = true
-    swallow_regex = ^(footclient)$
-}
+hl.config({
+    misc = {
+        force_default_wallpaper = 0,
+        disable_hyprland_logo = true,
+        enable_swallow = true,
+        swallow_regex = "^(footclient)$",
+    },
+})
 #+end_src
 
 *** Input
-#+begin_src conf :tangle ~/.config/hypr/hyprland.conf
-input {
-    kb_layout = us
-    kb_options = ctrl:nocaps
-    numlock_by_default = true
+#+begin_src lua :tangle ~/.config/hypr/hyprland.lua
+hl.config({
+    input = {
+        kb_layout = "us",
+        kb_options = "ctrl:nocaps",
+        numlock_by_default = true,
+        follow_mouse = 1,
+        sensitivity = -0.45,
+        accel_profile = "flat",
+    },
+})
 
-    follow_mouse = 1
-    sensitivity = -0.45
-    accel_profile = flat
-}
+hl.gesture({
+    ["fingers"] = 3,
+    ["direction"] = "horizontal",
+    ["action"] = "workspace",
+})
 
-gesture = 3, horizontal, workspace
+hl.bind("SUPER + R", hl.dsp.global("com.obsproject.Studio:OBSBasic.StartRecording"))
 
-bind = SUPER, R, global, com.obsproject.Studio:OBSBasic.StartRecording
-bind = SUPER, R, global, com.obsproject.Studio:OBSBasic.StopRecording
-bind = SUPER+SHIFT, R, global, com.obsproject.Studio:OBSBasic.PauseRecording
-bind = SUPER+SHIFT, R, global, com.obsproject.Studio:OBSBasic.UnpauseRecording
+hl.bind("SUPER + R", hl.dsp.global("com.obsproject.Studio:OBSBasic.StopRecording"))
 
-bind = SUPER, mouse_down, workspace, e+1
-bind = SUPER, mouse_up, workspace, e-1
+hl.bind("SUPER+SHIFT + R", hl.dsp.global("com.obsproject.Studio:OBSBasic.PauseRecording"))
 
-bindm = SUPER, mouse:272, movewindow
-bindm = SUPER, mouse:273, resizewindow
+hl.bind("SUPER+SHIFT + R", hl.dsp.global("com.obsproject.Studio:OBSBasic.UnpauseRecording"))
 
-windowrule = workspace = 1,match:class emacs
-windowrule = workspace = 3,match:class Firefox
+hl.bind("SUPER + mouse_down", hl.dsp.focus({ workspace = "e+1" }))
 
-layerrule = animation slide, match:namespace wofi
-layerrule = dim_around on, match:namespace wofi
-layerrule = animation slide, match:namespace notifications
+hl.bind("SUPER + mouse_up", hl.dsp.focus({ workspace = "e-1" }))
 
-binds {
-    movefocus_cycles_fullscreen = false
-}
+hl.bind("SUPER + mouse:272", hl.dsp.window.drag(), { mouse = true })
+
+hl.bind("SUPER + mouse:273", hl.dsp.window.resize(), { mouse = true })
+
+hl.window_rule({
+    name  = "workspace_1_120",
+    match = {
+        class = "emacs",
+    },
+    workspace = 1,
+})
+
+hl.window_rule({
+    name  = "workspace_3_121",
+    match = {
+        class = "Firefox",
+    },
+    workspace = 3,
+})
+
+hl.layer_rule({
+    match = {
+        namespace = "wofi",
+    },
+    animation = "slide",
+})
+
+hl.layer_rule({
+    match = {
+        namespace = "wofi",
+    },
+    dim_around = true,
+})
+
+hl.layer_rule({
+    match = {
+        namespace = "notifications",
+    },
+    animation = "slide",
+})
+
+hl.config({
+    binds = {
+        movefocus_cycles_fullscreen = false,
+    },
+    misc = {
+		on_focus_under_fullscreen = 1 
+    }
+})
 #+end_src
 
 *** Hyprtrails
-#+begin_src conf :tangle ~/.config/hypr/hyprland.conf
-plugin {
-	hyprtrails {
-		color = $sapphire
-	}
-}
+#+begin_src lua :tangle ~/.config/hypr/hyprland.lua
+-- hl.config({
+--     plugin = {
+--         hyprtrails = {
+--             color = macchiato.sapphire
+--         },
+--     },
+-- })
+#+end_src
+
+*** Autostart
+#+begin_src lua :tangle ~/.config/hypr/hyprland.lua
+hl.on("hyprland.start", function()
+    hl.exec_cmd("startup")
+end)
 #+end_src
 
 ** Hyprlock
@@ -1324,32 +1446,87 @@ end_time = 04:00:00
 ** Hyprland
 #+begin_src conf :tangle ~/.config/swhkd/swhkdrc
 super + q
-	hyprctl dispatch killactive
+	hyprctl dispatch 'hl.dsp.window.close()'
 super + t
-	hyprctl dispatch togglefloating
+	hyprctl dispatch 'hl.dsp.window.float()'
 
-super + {_, shift +, ctrl +} {h, j, k, l}
-	hyprctl dispatch {movefocus, movewindow, swapwindow} {l, d, u, r}
-super + alt + {h, j, k, l}
-	hyprctl dispatch resizeactive {\-10 0, 0 10, 0 \-10, 10 0}
+super + h
+	hyprctl dispatch "$(echo 'hl.dsp.focus([ direction = "l" ])' | tr '[]' '\173\175')"
+super + j
+	hyprctl dispatch "$(echo 'hl.dsp.focus([ direction = "d" ])' | tr '[]' '\173\175')"
+super + k
+	hyprctl dispatch "$(echo 'hl.dsp.focus([ direction = "u" ])' | tr '[]' '\173\175')"
+super + l
+	hyprctl dispatch "$(echo 'hl.dsp.focus([ direction = "r" ])' | tr '[]' '\173\175')"
+
+super + shift + h
+	hyprctl dispatch "$(echo 'hl.dsp.window.move([ direction = "l" ])' | tr '[]' '\173\175')"
+super + shift + j
+	hyprctl dispatch "$(echo 'hl.dsp.window.move([ direction = "d" ])' | tr '[]' '\173\175')"
+super + shift + k
+	hyprctl dispatch "$(echo 'hl.dsp.window.move([ direction = "u" ])' | tr '[]' '\173\175')"
+super + shift + l
+	hyprctl dispatch "$(echo 'hl.dsp.window.move([ direction = "r" ])' | tr '[]' '\173\175')"
+
+super + ctrl + h
+	hyprctl dispatch "$(echo 'hl.dsp.window.swap([ direction = "l" ])' | tr '[]' '\173\175')"
+super + ctrl + j
+	hyprctl dispatch "$(echo 'hl.dsp.window.swap([ direction = "d" ])' | tr '[]' '\173\175')"
+super + ctrl + k
+	hyprctl dispatch "$(echo 'hl.dsp.window.swap([ direction = "u" ])' | tr '[]' '\173\175')"
+super + ctrl + l
+	hyprctl dispatch "$(echo 'hl.dsp.window.swap([ direction = "r" ])' | tr '[]' '\173\175')"
+
+super + alt + h
+	hyprctl dispatch "$(echo 'hl.dsp.window.resize([ x = -10, y = 0, relative = true ])' | tr '[]' '\173\175')"
+super + alt + j
+	hyprctl dispatch "$(echo 'hl.dsp.window.resize([ x = 0, y = 10, relative = true ])' | tr '[]' '\173\175')"
+super + alt + k
+	hyprctl dispatch "$(echo 'hl.dsp.window.resize([ x = 0, y = -10, relative = true ])' | tr '[]' '\173\175')"
+super + alt + l
+	hyprctl dispatch "$(echo 'hl.dsp.window.resize([ x = 10, y = 0, relative = true ])' | tr '[]' '\173\175')"
+
+super + tab
+	hyprctl dispatch 'hl.dsp.layout("cyclenext")'
+super + shift + tab
+	hyprctl dispatch 'hl.dsp.layout("cycleprev")'
+super + m
+	hyprctl dispatch 'hl.dsp.layout("addmaster")'
+super + shift + m
+	hyprctl dispatch 'hl.dsp.layout("removemaster")'
+super + o
+	hyprctl dispatch 'hl.dsp.layout("rollnext")'
+super + shift + o
+	hyprctl dispatch 'hl.dsp.layout("orientationnext")'
+
+super + f
+	hyprctl dispatch "$(echo 'hl.dsp.window.fullscreen([ mode = 1 ])' | tr '[]' '\173\175')"
+super + shift + f
+	hyprctl dispatch "$(echo 'hl.dsp.window.fullscreen([ mode = 0 ])' | tr '[]' '\173\175')"
+
+super + alt + s
+	hyprshade toggle
+
 super + {_, shift +} tab
-	hyprctl dispatch layoutmsg {cyclenext, cycleprev}
+	hyprctl dispatch 'hl.dsp.layout("{cyclenext, cycleprev}")'
 super + {_, shift +} m
-	hyprctl dispatch layoutmsg {addmaster, removemaster}
-super + {_, shift + } o
-	hyprctl dispatch layoutmsg {rollnext, orientationnext}
+	hyprctl dispatch 'hl.dsp.layout("{addmaster, removemaster}")'
+super + {_, shift +} o
+	hyprctl dispatch 'hl.dsp.layout("{rollnext, orientationnext}")'
 
 super + {_, shift +} {1, 2, 3, 4, 5, 6, 7, 8, 9, 0}
-	hyprland_workspace_helper {workspace, movetoworkspace} {1,2,3,4,5,6,7,8,9,10}
+	hyprland_workspace_helper {hl.dsp.focus, hl.dsp.window.move} {1,2,3,4,5,6,7,8,9,10}
+
 # super + s
-# 	hyprctl dispatch togglespecialworkspace scratchpad
+# 	hyprctl dispatch 'hl.dsp.focus({ workspace = "special:scratchpad" })'
 # super + shift + s
-# 	hyprctl dispatch movetoworkspace special:scratchpad
+# 	hyprctl dispatch 'hl.dsp.window.move({ workspace = "special:scratchpad" })'
+
 super + alt + s
-	  hyprshade toggle
+	hyprshade toggle
 
 super + {_, shift +} f
-	hyprctl dispatch fullscreen {1, 0}
+	hyprctl dispatch "$(echo 'hl.dsp.window.fullscreen([mode = {1, 0}])' | tr '[]' '\173\175')"
 #+end_src
 
 ** General
@@ -2280,7 +2457,7 @@ ydotool key 29:1 47:1 29:0 47:0 28:1 28:0
 ** Hyprland Workspace Helper
 #+begin_src sh :shebang "#!/usr/bin/env sh" :tangle ~/.local/bin/hyprland_workspace_helper
 current=$(hyprctl activeworkspace -j | jq .id)
-hyprctl dispatch $1 $2
+hyprctl dispatch "$1({ workspace = $2 })"
 
 if [ "$current" -gt "$(($2))" ];
 then
