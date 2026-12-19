@@ -2101,7 +2101,7 @@ term=footclient
 sudo_command = "doas"
 
 assume_yes = true
-no_retry = true
+ask_retry = false
 
 only = [ "system", "firmware", "cargo", "go", "bun_packages", "pnpm", "pipx", "custom_commands"]
 
