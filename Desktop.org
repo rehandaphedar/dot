@@ -1607,6 +1607,8 @@ super + kp8
 super + kp9
 	chromium --profile-directory="Profile 27"
 super + shift + kp1
+	chromium --profile-directory="Profile 31"
+super + shift + kp2
 	chromium --profile-directory="Profile 30"
 super + {[,]}
 	pactl set-sink-volume @DEFAULT_SINK@ {\-,+}2%
