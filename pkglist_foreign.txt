@@ -21,6 +21,8 @@ mu
 multi-git-status
 neofetch
 neovim-catppuccin
+nextflow-language-server-bin
+nextflow-language-server-bin-debug
 oauth2c
 obs-cmd-bin
 obs-source-record
@@ -30,13 +32,12 @@ pacwall-git
 papirus-folders-catppuccin-git
 paps
 paru-debug
-pass-git-helper
 pdfstudioviewer
 pollymc-qt5-bin
 python-svgutils
 python2-bin
-python310
 python38
+rustdesk-bin
 shaka-packager-bin
 svu
 swhkd-git
@@ -57,5 +58,4 @@ void-bin
 waybar-crypto
 wayland-logout
 wl-color-picker
-wvkbd
 yaak-bin

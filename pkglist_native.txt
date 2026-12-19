@@ -1,4 +1,5 @@
 7zip
+activitywatch-bin
 adobe-source-serif-fonts
 aegisub
 anaconda
@@ -36,6 +37,7 @@ clinfo
 cliphist
 cmatrix
 cpio
+cpufetch
 cpupower
 cups
 cups-pdf
@@ -50,6 +52,7 @@ dnsmasq
 docker
 docker-buildx
 docker-compose
+downgrade
 duplicity
 easyeffects
 efibootmgr
@@ -73,6 +76,7 @@ gimp
 git
 git-lfs
 github-cli
+gitlogue
 glaxnimate
 gnome-sound-recorder
 gnuplot
@@ -102,6 +106,7 @@ hyprland-qt-support
 hyprlang
 hyprlock
 hyprpicker-git
+hyprpm
 iftop
 imagemagick
 imv
@@ -181,6 +186,7 @@ otf-latin-modern
 pandoc-bin
 parallel
 paru
+pass-git-helper
 pass-otp
 pastel
 pastel-docs
@@ -233,6 +239,7 @@ qbittorrent
 qemu-full
 qt6-wayland
 qt6ct
+r
 reflector
 ripgrep
 ripgrep-all
@@ -240,7 +247,6 @@ rnote
 rsync
 rtaudio
 ruff
-rustdesk-bin
 sddm
 shfmt
 shotcut
@@ -321,6 +327,7 @@ wine-mono
 wireplumber
 wl-clip-persist
 wofi
+wvkbd
 xdg-desktop-portal-gtk
 xdg-desktop-portal-hyprland
 xh
