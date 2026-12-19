@@ -1764,6 +1764,15 @@ We will be using this to hide the modeline while presenting.
 
 #+end_src
 
+** Dired Clipboard
+#+begin_src elisp
+
+(use-package dired-clipboard
+  :straight
+  (:type git :host github :repo "kn66/dired-clipboard.el"))
+
+#+end_src
+
 ** All The Icons
 #+begin_src elisp
 
