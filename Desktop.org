@@ -2681,3 +2681,9 @@ wl-paste | while IFS= read -r line; do
     curl -s "$line" | html2text
 done
 #+end_src
+
+* WIP
+** ActivityWatch
+#+begin_src sh
+pipx install aw-watcher-afk-prompt
+#+end_src

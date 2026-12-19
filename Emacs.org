@@ -2028,3 +2028,13 @@ Move to [[https://protesilaos.com/emacs/dired-preview][dired-preview]]
           (error nil))))
 
 #+end_src
+
+* ActivityWatch
+
+#+begin_src elisp
+
+(use-package activity-watch-mode
+  :config
+  (global-activity-watch-mode))
+
+#+end_src
